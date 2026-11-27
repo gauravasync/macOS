@@ -5,13 +5,12 @@ import "/app/routes/styles/index.scss";
 import QuestionMarkIcon from './icons/QuestionMarkIcon'
 export const meta: MetaFunction = () => {
   return [
-    { title: "Sid's" },
-    { name: "Siddharth Mohite portfolio Website", content: "Siddharth Mohite portfolio Website" },
+    { title: "garvv's" },
+    { name: "Gaurav Singh portfolio", content: "Gaurav Singh portfolio" },
   ];
 };
 
-export default function Index()
-{
+export default function Index() {
   const inputRef = useRef<HTMLInputElement>(null);
   const [dayState, setDayState] = useState("");
   const [monthState, setMonthState] = useState("");
@@ -42,8 +41,7 @@ export default function Index()
   }, [navigate]);
 
 
-  const updateTime = () =>
-  {
+  const updateTime = () => {
     const now = new Date();
     const day = now.toLocaleString("en-US", { weekday: "long" });
     const month = now.toLocaleString("en-US", { month: "long" });
@@ -56,81 +54,79 @@ export default function Index()
     setCurrentTimeState(current_time);
   }
 
-  const handleKeyDown = (event: React.KeyboardEvent<HTMLInputElement>) =>{
-    if(event.key === "Enter" ){
-       {
-          navigate("/homepage", {
-          });
-        }
+  const handleKeyDown = (event: React.KeyboardEvent<HTMLInputElement>) => {
+    if (event.key === "Enter") {
+      {
+        navigate("/homepage", {
+        });
+      }
     }
   }
 
-  const handleQuestionMarkClick = () =>{
+  const handleQuestionMarkClick = () => {
 
     setIsQuestionMClicked(!isQuestionMClicked);
   }
 
-  useEffect( () =>
-  {
+  useEffect(() => {
     updateTime();
     const interval = setInterval(updateTime, 1000);
 
-    return () =>
-    {
+    return () => {
       clearInterval(interval)
     };
-  },[]);
+  }, []);
 
   return (
-  <div className="full-screen-container">
+    <div className="full-screen-container">
       <img
         className="background-image"
-        src="/wallpaper.webp">
+        src={`${import.meta.env.BASE_URL}wallpaper.webp`}>
       </img>
       <div className="content-wrapper-upperpart">
         <div className="overlay-upperpart">
           <div className="overlay-upperpart__textwrapper">
-              <h1 className="overlay-upperpart__heading">{dayState}, {monthState} {dateState}</h1>
-              <p className="overlay-upperpart__time">{currentTimeState}</p>
+            <h1 className="overlay-upperpart__heading">{dayState}, {monthState} {dateState}</h1>
+            <p className="overlay-upperpart__time">{currentTimeState}</p>
           </div>
         </div>
       </div>
       <div className="content-wrapper-lowerpart">
-      <div className="overlay-lowerpart">
+        <div className="overlay-lowerpart">
           <div className="overlay-lowerpart__imgcontainer">
-              {isQuestionMClicked ? (
-                <div className="overlay-lowerpart__hint">
-                  <span className="overlay-lowerpart__hint-text">Password Hint</span>
-                  <span className="overlay-lowerpart__pass-text">Hireme</span>
-                </div>
-              ) : (
-                    <img className="overlay-lowerpart__img"src="/basketball2.webp"
-                    />
-              )}
-            <p className="overlay-lowerpart__text-username">sid</p>
-                <input
-                  ref = {inputRef}
-                  value="HireMe"
-                  onChange={(e) => setPassword(e.target.value)}
-                  onKeyDown={handleKeyDown}
-                  className={`overlay-lowerpart__input ${shake ? "shake" : ""}`}
-                  type="password"
-                />
-                  <button 
-                  onClick={handleQuestionMarkClick}
-                  onMouseEnter={() => {
-                    setIsQuestionHovered(true); 
-                  }}
-                  onMouseLeave={() => {
-                    setIsQuestionHovered(false);
-                  }}
-                  className="question-mark">
-                    <QuestionMarkIcon fill={isQuestionHovered ? "white" : "rgba(245,245,247,0.7)"} />
-                  </button>
+            {isQuestionMClicked ? (
+              <div className="overlay-lowerpart__hint">
+                <span className="overlay-lowerpart__hint-text">Password Hint</span>
+                <span className="overlay-lowerpart__pass-text">Hireme</span>
+              </div>
+            ) : (
+              <img className="overlay-lowerpart__img" src={`${import.meta.env.BASE_URL}basketball2.webp`}
+              />
+            )}
+            <p className="overlay-lowerpart__text-username">garvv</p>
+            <input
+              ref={inputRef}
+              value="HireMe"
+              onChange={(e) => setPassword(e.target.value)}
+              onKeyDown={handleKeyDown}
+              className={`overlay-lowerpart__input ${shake ? "shake" : ""}`}
+              type="password"
+            />
+            <button
+              onClick={handleQuestionMarkClick}
+              onMouseEnter={() => {
+                setIsQuestionHovered(true);
+              }}
+              onMouseLeave={() => {
+                setIsQuestionHovered(false);
+              }}
+              className="question-mark">
+              <QuestionMarkIcon fill={isQuestionHovered ? "white" : "rgba(245,245,247,0.7)"} />
+            </button>
             <p className="overlay-lowerpart__text-info">Touch ID or Enter Password</p>
           </div>
+        </div>
       </div>
-      </div>
-  </div>
+    </div>
   );
 }

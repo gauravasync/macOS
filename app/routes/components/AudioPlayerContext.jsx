@@ -5,18 +5,18 @@ const AudioPlayerContext = createContext();
 export const AudioPlayerProvider = ({ children }) => {
   const audioList = [
     {
-        src: "audio1.webm",
-        title: "This is helpful while coding pt.1",
-        description: "Lo-Fi लो-फाई (siddharth's playlist)"
+      src: `${import.meta.env.BASE_URL}audio1.webm`,
+      title: "This is helpful while coding pt.1",
+      description: "Lo-Fi लो-फाई (Gaurav's playlist)"
     },
     {
-        src: "audio2.webm",
-        title: "This is helpful while coding pt.2",
-        description: "Lo-Fi लो-फाई (siddharth's playlist)"
+      src: `${import.meta.env.BASE_URL}audio2.webm`,
+      title: "This is helpful while coding pt.2",
+      description: "Lo-Fi लो-फाई (Gaurav's playlist)"
     }
   ];
 
-  const [volume, setVolume] = useState(80); 
+  const [volume, setVolume] = useState(80);
   const [isPlaying, setIsPlaying] = useState(false);
   const [currentTrackIndex, setCurrentTrackIndex] = useState(0);
   const audioRef = useRef(null);
@@ -58,8 +58,10 @@ export const AudioPlayerProvider = ({ children }) => {
 
   return (
     <AudioPlayerContext.Provider
-      value={{ isPlaying, handlePlayPause, handleNext,  volume,
-        handleVolumeChange, currentTrackIndex, audioList }}
+      value={{
+        isPlaying, handlePlayPause, handleNext, volume,
+        handleVolumeChange, currentTrackIndex, audioList
+      }}
     >
       {children}
     </AudioPlayerContext.Provider>

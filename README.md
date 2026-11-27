@@ -1,4 +1,4 @@
-# [MacOS Sonoma Inspired Portfolio](https://siddharthmohite.github.io/)
+# [MacOS Sonoma Inspired Portfolio](https://gauravasync.github.io/)
 
 ## Table of Contents  
 - [Introduction](#introduction)  
@@ -19,7 +19,7 @@
 - [Disclaimer](#disclaimer)  
 
 ## Demo
-[!watch the demo here](https://www.youtube.com/watch?v=EyimZ3TpieI)
+[Live Demo](https://gauravasync.github.io/macOS)
 ## Introduction  
 
 I always wanted to build some type of cool portfolio website for myself. One day just got this random idea and in january 2025 I started to build this from scratch. It was fun to make and also a lot of learnings. Hope you like it!

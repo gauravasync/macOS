@@ -2,6 +2,6 @@ export default function ControlCenterIcon(){
 
     return(
 
-        <img src="/control.png"/>
+        <img src={`${import.meta.env.BASE_URL}control.png`}/>
     )
 }

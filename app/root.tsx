@@ -12,17 +12,17 @@ import React, { useState, useEffect } from "react";
 export const links: LinksFunction = () => [
   {
     rel: "preload",
-    href: "/folder.webp",
+    href: `${import.meta.env.BASE_URL}folder.webp`,
     as: "image",
   },
   {
     rel: "preload",
-    href: "/wallpaper.webp",
+    href: `${import.meta.env.BASE_URL}wallpaper.webp`,
     as: "image",
   },
   {
     rel: "preload",
-    href: "/basketball2.webp",
+    href: `${import.meta.env.BASE_URL}basketball2.webp`,
     as: "image",
   },
   { rel: "preconnect", href: "https://fonts.googleapis.com" },
@@ -79,7 +79,7 @@ export function HydrateFallback() {
 <div className="bg-black min-h-screen">
   <div className="bg-black min-h-screen relative">
     <img
-    src="/applew.png"
+    src={`${import.meta.env.BASE_URL}applew.png`}
     alt="Apple Logo"
     className="w-40 h-40 absolute top-1/3 left-1/2 transform -translate-x-1/2 -translate-y-1/2"
     />

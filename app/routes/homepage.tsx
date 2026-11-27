@@ -49,13 +49,13 @@ export default function homepage(){
 
 
     const images = [
-        { id: 1, src: "/finder.webp", name:"Finder" },
-        { id: 2, src: "/mail.webp",name:"Contact Me" },
-        { id: 3, src: "/news.webp" ,name:"Blog"},
-        { id: 9, src: "/messages.webp" ,name:"Messages"},
-        { id: 4, src: "/terminal.webp" ,name:"Terminal"},
-        { id: 7, src: "/vscode.webp",name:"Visual Studio Code"},
-        { id: 8, src: "/trash.webp",name:"Trash"}
+        { id: 1, src: `${import.meta.env.BASE_URL}finder.webp`, name:"Finder" },
+        { id: 2, src: `${import.meta.env.BASE_URL}mail.webp`,name:"Contact Me" },
+        { id: 3, src: `${import.meta.env.BASE_URL}news.webp` ,name:"Blog"},
+        { id: 9, src: `${import.meta.env.BASE_URL}messages.webp` ,name:"Messages"},
+        { id: 4, src: `${import.meta.env.BASE_URL}terminal.webp` ,name:"Terminal"},
+        { id: 7, src: `${import.meta.env.BASE_URL}vscode.webp`,name:"Visual Studio Code"},
+        { id: 8, src: `${import.meta.env.BASE_URL}trash.webp`,name:"Trash"}
       ];
     
     const topbarIcons = [
@@ -292,7 +292,7 @@ useEffect(() => {
     <div className="homepage-container">
         <img
             className="background-image"
-            src="/wallpaper.webp"
+            src={`${import.meta.env.BASE_URL}wallpaper.webp`}
         />
         {appleButtonClicked &&
           <div className="Menu-container">
@@ -439,7 +439,7 @@ useEffect(() => {
               </div>
               <div 
               className="overlay-topbar__siri">
-                <img className="overlay-topbar__siri-img" src="/Siri.webp"/>
+                <img className="overlay-topbar__siri-img" src={`${import.meta.env.BASE_URL}Siri.webp`}/>
               </div>
               <span className="overlay-topbar__day-text">
                 {dayState}  {monthState} {dateState}
